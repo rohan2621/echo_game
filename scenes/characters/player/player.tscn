@@ -1,7 +1,14 @@
 [gd_scene format=3 uid="uid://njkwla77m1wf"]
 
+[ext_resource type="Script" uid="uid://y63sids28tax" path="res://scenes/characters/player/player.gd" id="1_6avc5"]
 [ext_resource type="Texture2D" uid="uid://bjehernve8po1" path="res://assets/Characters/Basic Charakter Actions.png" id="1_t61fv"]
 [ext_resource type="Texture2D" uid="uid://dww3001ugmoji" path="res://assets/Characters/Basic Charakter Spritesheet.png" id="2_686vu"]
+[ext_resource type="Script" uid="uid://dp8x6xwoukyns" path="res://scripts/state_engine/node_state_machine.gd" id="3_hss88"]
+[ext_resource type="Script" uid="uid://bwx4uqqxvuiro" path="res://scenes/characters/player/idle_state.gd" id="4_qd3e3"]
+[ext_resource type="Script" uid="uid://ciyhb503hpjvg" path="res://scenes/characters/player/walk_state.gd" id="5_qd3e3"]
+[ext_resource type="Script" uid="uid://d3fnomugd48wc" path="res://scenes/characters/player/chopping_state.gd" id="7_mk55u"]
+[ext_resource type="Script" uid="uid://0yxrdsrqs13w" path="res://scenes/characters/player/tilling_state.gd" id="8_42irl"]
+[ext_resource type="Script" uid="uid://cw6v2o5wfjvc3" path="res://scenes/characters/player/watering_state.gd" id="9_3xnwo"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_hss88"]
 atlas = ExtResource("1_t61fv")
@@ -172,7 +179,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_qd3e3")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"chopping_back",
 "speed": 3.0
 }, {
@@ -183,7 +190,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_mk55u")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"chopping_front",
 "speed": 3.0
 }, {
@@ -194,7 +201,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_42irl")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"chopping_left",
 "speed": 3.0
 }, {
@@ -205,7 +212,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_djydg")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"chopping_right",
 "speed": 3.0
 }, {
@@ -260,7 +267,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_tebod")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"tilling_back",
 "speed": 3.0
 }, {
@@ -271,7 +278,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_3hnlq")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"tilling_front",
 "speed": 3.0
 }, {
@@ -282,7 +289,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_u6wme")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"tilling_left",
 "speed": 3.0
 }, {
@@ -293,7 +300,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_2v4cy")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"tilling_right",
 "speed": 3.0
 }, {
@@ -348,7 +355,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_ieypo")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"watering_back",
 "speed": 3.0
 }, {
@@ -359,7 +366,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_71adu")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"watering_front",
 "speed": 3.0
 }, {
@@ -370,7 +377,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_qe74o")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"watering_left",
 "speed": 3.0
 }, {
@@ -381,7 +388,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_4c5ab")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"watering_right",
 "speed": 3.0
 }]
@@ -390,13 +397,44 @@ animations = [{
 radius = 8.0
 
 [node name="Player" type="CharacterBody2D" unique_id=1876669639]
+script = ExtResource("1_6avc5")
+current_tool = 1
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=550544451]
 position = Vector2(0, -8)
 sprite_frames = SubResource("SpriteFrames_bcx1r")
-animation = &"idle_front"
+animation = &"watering_right"
 autoplay = "idle_front"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1486585565]
 position = Vector2(0, -8)
 shape = SubResource("CircleShape2D_omk8d")
+
+[node name="StateMachine" type="Node" parent="." unique_id=199429263 node_paths=PackedStringArray("initial_node_state")]
+script = ExtResource("3_hss88")
+initial_node_state = NodePath("Idle")
+
+[node name="Idle" type="Node" parent="StateMachine" unique_id=634738795 node_paths=PackedStringArray("player", "animated_sprit_2d")]
+script = ExtResource("4_qd3e3")
+player = NodePath("../..")
+animated_sprit_2d = NodePath("../../AnimatedSprite2D")
+
+[node name="Walk" type="Node" parent="StateMachine" unique_id=64046562 node_paths=PackedStringArray("player", "animated_sprit_2d")]
+script = ExtResource("5_qd3e3")
+player = NodePath("../..")
+animated_sprit_2d = NodePath("../../AnimatedSprite2D")
+
+[node name="Chopping" type="Node" parent="StateMachine" unique_id=370405893 node_paths=PackedStringArray("player", "animated_sprite_2d")]
+script = ExtResource("7_mk55u")
+player = NodePath("../..")
+animated_sprite_2d = NodePath("../../AnimatedSprite2D")
+
+[node name="tilling_state" type="Node" parent="StateMachine" unique_id=598334720 node_paths=PackedStringArray("player", "animated_sprite_2d")]
+script = ExtResource("8_42irl")
+player = NodePath("../..")
+animated_sprite_2d = NodePath("../../AnimatedSprite2D")
+
+[node name="Watering" type="Node" parent="StateMachine" unique_id=36676317 node_paths=PackedStringArray("player", "animated_sprite_2d")]
+script = ExtResource("9_3xnwo")
+player = NodePath("../..")
+animated_sprite_2d = NodePath("../../AnimatedSprite2D")
