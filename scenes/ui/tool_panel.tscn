@@ -1,0 +1,93 @@
+[gd_scene format=3 uid="uid://dh64hex0aa05w"]
+
+[ext_resource type="Theme" uid="uid://7n46waq8ffm3" path="res://scenes/ui/game_ui_theme.tres" id="1_0gsfs"]
+[ext_resource type="Script" uid="uid://xigylxjfoe1v" path="res://scenes/ui/tool_panel.gd" id="2_g8g1o"]
+[ext_resource type="Texture2D" uid="uid://0pdvbkn7licl" path="res://assets/Objects/Basic tools and meterials.png" id="2_jerid"]
+[ext_resource type="Texture2D" uid="uid://bi4msqjg3hxm7" path="res://assets/Objects/Basic Plants.png" id="3_g8g1o"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0gsfs"]
+atlas = ExtResource("2_jerid")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_flnh2"]
+load_path = "res://.godot/imported/Basic tools and meterials.png-814b975403e18fc47d5fb2f018dcea8b.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xtjp6"]
+atlas = SubResource("CompressedTexture2D_flnh2")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_lt3pv"]
+load_path = "res://.godot/imported/Basic tools and meterials.png-814b975403e18fc47d5fb2f018dcea8b.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jerid"]
+atlas = SubResource("CompressedTexture2D_lt3pv")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g8g1o"]
+atlas = ExtResource("3_g8g1o")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_5kuai"]
+load_path = "res://.godot/imported/Basic Plants.png-4c2975928a393a7e24ee8d9ae56b6f04.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_flnh2"]
+atlas = SubResource("CompressedTexture2D_5kuai")
+region = Rect2(0, 16, 16, 16)
+
+[node name="ToolsPanel" type="PanelContainer" unique_id=2014425089]
+offset_right = 40.0
+offset_bottom = 42.0
+theme = ExtResource("1_0gsfs")
+theme_type_variation = &"DarkWoodPanel"
+script = ExtResource("2_g8g1o")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=14017492]
+layout_mode = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer" unique_id=745375810]
+layout_mode = 2
+
+[node name="ToolAxe" type="Button" parent="MarginContainer/HBoxContainer" unique_id=182708424]
+custom_minimum_size = Vector2(26, 26)
+layout_mode = 2
+theme_type_variation = &"ToolButton"
+icon = SubResource("AtlasTexture_0gsfs")
+icon_alignment = 1
+
+[node name="ToolTilling" type="Button" parent="MarginContainer/HBoxContainer" unique_id=403332045]
+custom_minimum_size = Vector2(26, 26)
+layout_mode = 2
+theme_type_variation = &"ToolButton"
+icon = SubResource("AtlasTexture_xtjp6")
+icon_alignment = 2
+
+[node name="ToolWateringCan" type="Button" parent="MarginContainer/HBoxContainer" unique_id=1906901269]
+custom_minimum_size = Vector2(26, 26)
+layout_mode = 2
+theme_type_variation = &"ToolButton"
+icon = SubResource("AtlasTexture_jerid")
+icon_alignment = 2
+
+[node name="ToolCorn" type="Button" parent="MarginContainer/HBoxContainer" unique_id=193741509]
+custom_minimum_size = Vector2(26, 26)
+layout_mode = 2
+theme_type_variation = &"ToolButton"
+icon = SubResource("AtlasTexture_g8g1o")
+icon_alignment = 2
+
+[node name="ToolTomato" type="Button" parent="MarginContainer/HBoxContainer" unique_id=1097737499]
+custom_minimum_size = Vector2(26, 26)
+layout_mode = 2
+theme_type_variation = &"ToolButton"
+icon = SubResource("AtlasTexture_flnh2")
+icon_alignment = 2
+
+[connection signal="pressed" from="MarginContainer/HBoxContainer/ToolAxe" to="." method="_on_tool_axe_pressed"]
+[connection signal="pressed" from="MarginContainer/HBoxContainer/ToolTilling" to="." method="_on_tool_tilling_pressed"]
+[connection signal="pressed" from="MarginContainer/HBoxContainer/ToolWateringCan" to="." method="_on_tool_watering_can_pressed"]
+[connection signal="pressed" from="MarginContainer/HBoxContainer/ToolCorn" to="." method="_on_tool_corn_pressed"]
+[connection signal="pressed" from="MarginContainer/HBoxContainer/ToolTomato" to="." method="_on_tool_tomato_pressed"]

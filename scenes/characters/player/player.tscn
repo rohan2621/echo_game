@@ -9,6 +9,7 @@
 [ext_resource type="Script" uid="uid://d3fnomugd48wc" path="res://scenes/characters/player/chopping_state.gd" id="7_mk55u"]
 [ext_resource type="Script" uid="uid://0yxrdsrqs13w" path="res://scenes/characters/player/tilling_state.gd" id="8_42irl"]
 [ext_resource type="Script" uid="uid://cw6v2o5wfjvc3" path="res://scenes/characters/player/watering_state.gd" id="9_3xnwo"]
+[ext_resource type="PackedScene" uid="uid://omaqdu8iococ" path="res://scenes/components/hit_component.tscn" id="10_3xnwo"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_hss88"]
 atlas = ExtResource("1_t61fv")
@@ -394,20 +395,26 @@ animations = [{
 }]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_omk8d"]
-radius = 8.0
+radius = 3.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_t7wh5"]
+radius = 3.0
 
 [node name="Player" type="CharacterBody2D" unique_id=1876669639]
+y_sort_enabled = true
+collision_layer = 2
 script = ExtResource("1_6avc5")
 current_tool = 1
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=550544451]
-position = Vector2(0, -8)
+position = Vector2(0, -3)
 sprite_frames = SubResource("SpriteFrames_bcx1r")
-animation = &"watering_right"
+animation = &"idle_front"
 autoplay = "idle_front"
+offset = Vector2(0, -5)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1486585565]
-position = Vector2(0, -8)
+position = Vector2(0, -5)
 shape = SubResource("CircleShape2D_omk8d")
 
 [node name="StateMachine" type="Node" parent="." unique_id=199429263 node_paths=PackedStringArray("initial_node_state")]
@@ -424,17 +431,25 @@ script = ExtResource("5_qd3e3")
 player = NodePath("../..")
 animated_sprit_2d = NodePath("../../AnimatedSprite2D")
 
-[node name="Chopping" type="Node" parent="StateMachine" unique_id=370405893 node_paths=PackedStringArray("player", "animated_sprite_2d")]
+[node name="Chopping" type="Node" parent="StateMachine" unique_id=370405893 node_paths=PackedStringArray("player", "animated_sprite_2d", "hit_component_collision_shape")]
 script = ExtResource("7_mk55u")
 player = NodePath("../..")
 animated_sprite_2d = NodePath("../../AnimatedSprite2D")
+hit_component_collision_shape = NodePath("../../HitComponent/HitComponentCollisionShape2D")
 
-[node name="tilling_state" type="Node" parent="StateMachine" unique_id=598334720 node_paths=PackedStringArray("player", "animated_sprite_2d")]
+[node name="Tilling" type="Node" parent="StateMachine" unique_id=598334720 node_paths=PackedStringArray("player", "animated_sprite_2d")]
 script = ExtResource("8_42irl")
 player = NodePath("../..")
 animated_sprite_2d = NodePath("../../AnimatedSprite2D")
 
-[node name="Watering" type="Node" parent="StateMachine" unique_id=36676317 node_paths=PackedStringArray("player", "animated_sprite_2d")]
+[node name="Watering" type="Node" parent="StateMachine" unique_id=36676317 node_paths=PackedStringArray("player", "animated_sprite_2d", "hit_component_collision_shape")]
 script = ExtResource("9_3xnwo")
 player = NodePath("../..")
 animated_sprite_2d = NodePath("../../AnimatedSprite2D")
+hit_component_collision_shape = NodePath("../../HitComponent/HitComponentCollisionShape2D")
+
+[node name="HitComponent" parent="." unique_id=1638703062 instance=ExtResource("10_3xnwo")]
+
+[node name="HitComponentCollisionShape2D" type="CollisionShape2D" parent="HitComponent" unique_id=547363705]
+shape = SubResource("CircleShape2D_t7wh5")
+debug_color = Color(0.70196074, 0, 0.021385992, 0.41960785)

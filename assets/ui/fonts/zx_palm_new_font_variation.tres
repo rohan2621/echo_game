@@ -1,0 +1,9 @@
+[gd_resource type="FontVariation" format=3 uid="uid://dlcdspxix8c8j"]
+
+[ext_resource type="FontFile" uid="uid://jl3vx1hkrj6w" path="res://assets/ui/fonts/zx_palm.ttf" id="1_ufqad"]
+
+[resource]
+base_font = ExtResource("1_ufqad")
+spacing_glyph = -3
+spacing_top = 2
+baseline_offset = -0.325

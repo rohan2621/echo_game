@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://ci2q6r67mor6n"]
+
+[ext_resource type="Shader" uid="uid://cvl23ldn2i4gb" path="res://scenes/objects/shake.gdshader" id="1_bntui"]
+[ext_resource type="Texture2D" uid="uid://4kiv1814d56b" path="res://assets/Objects/Basic Grass Biom things 1.png" id="1_f5itc"]
+[ext_resource type="Script" uid="uid://rh8efamn4yi7" path="res://scenes/objects/rocks/rock.gd" id="2_bntui"]
+[ext_resource type="PackedScene" uid="uid://cymibgscb3v17" path="res://scenes/components/hurt_component.tscn" id="3_8i8v8"]
+[ext_resource type="PackedScene" uid="uid://dtejk85ipr3yt" path="res://scenes/components/damage_component.tscn" id="4_wj66e"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_f4wgc"]
+resource_local_to_scene = true
+shader = ExtResource("1_bntui")
+shader_parameter/shake_intensity = 0.0
+shader_parameter/shake_speed = 20.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eambw"]
+atlas = ExtResource("1_f5itc")
+region = Rect2(128, 16, 16, 16)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_f5itc"]
+radius = 4.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_5nhwj"]
+radius = 6.0
+
+[node name="Rock" type="Sprite2D" unique_id=1825764757]
+y_sort_enabled = true
+material = SubResource("ShaderMaterial_f4wgc")
+position = Vector2(0, -2)
+texture = SubResource("AtlasTexture_eambw")
+script = ExtResource("2_bntui")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1672439677]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=200630680]
+position = Vector2(0, 1)
+shape = SubResource("CircleShape2D_f5itc")
+
+[node name="HurtComponent" parent="." unique_id=2042992351 instance=ExtResource("3_8i8v8")]
+
+[node name="HurtComponentCollisionShape2D" type="CollisionShape2D" parent="HurtComponent" unique_id=991825887]
+shape = SubResource("CircleShape2D_5nhwj")
+debug_color = Color(0.70196074, 0, 0.14501819, 0.41960785)
+
+[node name="DamageComponent" parent="." unique_id=1290386095 instance=ExtResource("4_wj66e")]
+max_damage = 5
