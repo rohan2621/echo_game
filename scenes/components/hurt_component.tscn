@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://rt6qe1xdjnf7" path="res://scenes/components/hurt_component.gd" id="1_d1uqi"]
 
-[node name="HurtComponent" type="Area2D" unique_id=2042992351]
+[node name="HurtComponent" type="Area2D" unique_id=1824179702]
 collision_layer = 16
 collision_mask = 8
 script = ExtResource("1_d1uqi")

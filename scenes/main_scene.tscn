@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://wm71ddncp88w"]
+
+[ext_resource type="PackedScene" uid="uid://1sc54l3o84tj" path="res://scenes/components/day_night_cycle_componet.tscn" id="1_pw63i"]
+[ext_resource type="PackedScene" uid="uid://b0vpbh2oma1ak" path="res://scenes/ui/game_screen.tscn" id="2_7ykc4"]
+[ext_resource type="PackedScene" uid="uid://xf26gpbeqks6" path="res://scenes/levels/level_1.tscn" id="2_pu3yx"]
+[ext_resource type="PackedScene" uid="uid://njkwla77m1wf" path="res://scenes/characters/player/player.tscn" id="3_pu3yx"]
+
+[node name="MainScene" type="Node" unique_id=1465671852]
+
+[node name="DayNightCycleComponet" parent="." unique_id=2817745 instance=ExtResource("1_pw63i")]
+visible = false
+
+[node name="LevelRoot" type="Node2D" parent="." unique_id=1619440556]
+
+[node name="Level1" parent="LevelRoot" unique_id=288793571 instance=ExtResource("2_pu3yx")]
+
+[node name="Player" parent="." unique_id=131526794 instance=ExtResource("3_pu3yx")]
+position = Vector2(217, 166)
+
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=340413693]
+
+[node name="GameScreen" parent="." unique_id=1223819946 instance=ExtResource("2_7ykc4")]

@@ -6,12 +6,12 @@
 [sub_resource type="CircleShape2D" id="CircleShape2D_kxl7r"]
 radius = 7.0
 
-[node name="Egg" type="Sprite2D" unique_id=853691893]
+[node name="Egg" type="Sprite2D" unique_id=288340802]
 y_sort_enabled = true
 texture = ExtResource("1_h452w")
 
-[node name="CollectableComponent" parent="." unique_id=1717500311 instance=ExtResource("2_twloa")]
+[node name="CollectableComponent" parent="." unique_id=186858595 instance=ExtResource("2_twloa")]
 collectable_name = "egg"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="CollectableComponent" unique_id=152746806]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CollectableComponent" unique_id=1930523219]
 shape = SubResource("CircleShape2D_kxl7r")

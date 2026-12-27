@@ -6,14 +6,14 @@
 [sub_resource type="CircleShape2D" id="CircleShape2D_w0yft"]
 radius = 8.0
 
-[node name="Milk" type="Sprite2D" unique_id=1203830291]
+[node name="Milk" type="Sprite2D" unique_id=1889323264]
 y_sort_enabled = true
 texture = ExtResource("1_h1788")
 hframes = 4
 frame = 2
 
-[node name="CollectableComponent" parent="." unique_id=1717500311 instance=ExtResource("2_8f0fc")]
+[node name="CollectableComponent" parent="." unique_id=801585536 instance=ExtResource("2_8f0fc")]
 collectable_name = "milk"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="CollectableComponent" unique_id=609530929]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CollectableComponent" unique_id=1782774370]
 shape = SubResource("CircleShape2D_w0yft")

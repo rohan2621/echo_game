@@ -64,38 +64,38 @@ animations = [{
 [sub_resource type="CircleShape2D" id="CircleShape2D_ardmt"]
 radius = 4.0
 
-[node name="Chicken" type="CharacterBody2D" unique_id=1616489596]
+[node name="Chicken" type="CharacterBody2D" unique_id=868569897]
 collision_layer = 64
 script = ExtResource("1_r6a33")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=881360087]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=667075137]
 position = Vector2(0, -6)
 sprite_frames = SubResource("SpriteFrames_j5yl6")
 animation = &"walk"
 autoplay = "idle"
 frame = 1
-frame_progress = 0.2395724
+frame_progress = 0.239572
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1562834163]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1328936731]
 position = Vector2(0, -4)
 shape = SubResource("CircleShape2D_ardmt")
 
-[node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=9074754]
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=131860188]
 path_desired_distance = 10.0
 path_postprocessing = 1
 avoidance_enabled = true
 radius = 5.0
 
-[node name="StateMachine" type="Node" parent="." unique_id=588449568 node_paths=PackedStringArray("initial_node_state") groups=["navigation_polygon_source_geometry_group"]]
+[node name="StateMachine" type="Node" parent="." unique_id=1572477090 node_paths=PackedStringArray("initial_node_state") groups=["navigation_polygon_source_geometry_group"]]
 script = ExtResource("2_31inw")
 initial_node_state = NodePath("Idle")
 
-[node name="Idle" type="Node" parent="StateMachine" unique_id=874906152 node_paths=PackedStringArray("character", "animated_sprite_2d")]
+[node name="Idle" type="Node" parent="StateMachine" unique_id=907882951 node_paths=PackedStringArray("character", "animated_sprite_2d")]
 script = ExtResource("3_r6a33")
 character = NodePath("../..")
 animated_sprite_2d = NodePath("../../AnimatedSprite2D")
 
-[node name="Walk" type="Node" parent="StateMachine" unique_id=716820239 node_paths=PackedStringArray("character", "animated_sprite_2d", "navigation_agent_2d")]
+[node name="Walk" type="Node" parent="StateMachine" unique_id=109455477 node_paths=PackedStringArray("character", "animated_sprite_2d", "navigation_agent_2d")]
 script = ExtResource("4_31inw")
 character = NodePath("../..")
 animated_sprite_2d = NodePath("../../AnimatedSprite2D")

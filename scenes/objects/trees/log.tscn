@@ -10,13 +10,13 @@ region = Rect2(80, 32, 16, 16)
 [sub_resource type="CircleShape2D" id="CircleShape2D_e2a05"]
 radius = 8.0
 
-[node name="Log" type="Sprite2D" unique_id=2120545932]
+[node name="Log" type="Sprite2D" unique_id=1163932509]
 y_sort_enabled = true
 texture = SubResource("AtlasTexture_ypkdu")
 
-[node name="CollectableComponent" parent="." unique_id=1717500311 instance=ExtResource("2_e2a05")]
+[node name="CollectableComponent" parent="." unique_id=2087985826 instance=ExtResource("2_e2a05")]
 collectable_name = "log"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="CollectableComponent" unique_id=1135085849]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CollectableComponent" unique_id=80501776]
 shape = SubResource("CircleShape2D_e2a05")
-debug_color = Color(0, 0.70196074, 0.20897852, 0.41960785)
+debug_color = Color(0, 0.701961, 0.208979, 0.419608)

@@ -1,0 +1,69 @@
+[gd_scene format=3 uid="uid://dpxwjkr4h66ah"]
+
+[ext_resource type="Script" uid="uid://d1eebrguulfrl" path="res://scenes/characters/guide/guide.gd" id="1_pdv8u"]
+[ext_resource type="Shader" uid="uid://bm6h85xc406va" path="res://scenes/characters/guide/replace_color.gdshader" id="1_rl4q2"]
+[ext_resource type="Texture2D" uid="uid://dww3001ugmoji" path="res://assets/Characters/Basic Charakter Spritesheet.png" id="2_g6y3g"]
+[ext_resource type="PackedScene" uid="uid://b5ltypsffd4uk" path="res://scenes/components/interactable_component.tscn" id="3_g6y3g"]
+[ext_resource type="PackedScene" uid="uid://dgepnacdlu2tv" path="res://scenes/components/interactable_label_component.tscn" id="5_qnx84"]
+[ext_resource type="PackedScene" uid="uid://cffkwqu1oksxm" path="res://dialogue/dialouge.tscn" id="6_qnx84"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_45uw3"]
+shader = ExtResource("1_rl4q2")
+shader_parameter/original_0 = Color(0.360784, 0.305882, 0.572549, 1)
+shader_parameter/original_1 = Color(0.462745, 0.427451, 0.666667, 1)
+shader_parameter/replace_0 = Color(0.928125, 0.160206, 0.492771, 1)
+shader_parameter/replace_1 = Color(1, 0.453204, 0.0906304, 1)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yvxhl"]
+atlas = ExtResource("2_g6y3g")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pdv8u"]
+atlas = ExtResource("2_g6y3g")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_qnx84"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yvxhl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pdv8u")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 3.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_rl4q2"]
+radius = 19.0
+
+[node name="Guide" type="Node2D" unique_id=2068536110]
+script = ExtResource("1_pdv8u")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=686404234]
+material = SubResource("ShaderMaterial_45uw3")
+position = Vector2(0, -8)
+sprite_frames = SubResource("SpriteFrames_qnx84")
+animation = &"idle"
+autoplay = "idle"
+frame_progress = 0.710552
+
+[node name="InteractableComponent" parent="." unique_id=952771311 instance=ExtResource("3_g6y3g")]
+position = Vector2(0, -8)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractableComponent" unique_id=1375057717]
+shape = SubResource("CircleShape2D_rl4q2")
+
+[node name="InteractableLabelComponent" parent="." unique_id=924161095 instance=ExtResource("5_qnx84")]
+offset_left = -28.0
+offset_top = -37.0
+offset_right = -10.0
+offset_bottom = -19.0
+
+[node name="Dialouge" parent="." unique_id=1923520909 instance=ExtResource("6_qnx84")]
+offset_left = -1.0
+offset_top = -32.0
+offset_right = -1.0
+offset_bottom = -32.0

@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://bgnth8dkeu6n"]
+
+[ext_resource type="Script" uid="uid://ee4q772r44yq" path="res://scenes/test/crops_cursor_component.gd" id="1_hyusc"]
+
+[node name="CropsCursorComponent" type="Node" unique_id=1480083020]
+script = ExtResource("1_hyusc")

@@ -1,0 +1,134 @@
+[gd_scene format=3 uid="uid://b5wx8c42xcri5"]
+
+[ext_resource type="Texture2D" uid="uid://notanl2f6u6c" path="res://assets/Objects/Chest.png" id="1_8pawo"]
+[ext_resource type="Script" uid="uid://sel5h0fagrgc" path="res://scenes/objects/chest/chest.gd" id="1_umtkn"]
+[ext_resource type="PackedScene" uid="uid://b5ltypsffd4uk" path="res://scenes/components/interactable_component.tscn" id="2_rqprm"]
+[ext_resource type="PackedScene" uid="uid://dgepnacdlu2tv" path="res://scenes/components/interactable_label_component.tscn" id="3_umtkn"]
+[ext_resource type="PackedScene" uid="uid://rld4a2jwbjbh" path="res://scenes/components/feed_component.tscn" id="4_rqprm"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ayji6"]
+atlas = ExtResource("1_8pawo")
+region = Rect2(192, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_44sq4"]
+atlas = ExtResource("1_8pawo")
+region = Rect2(144, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nrpii"]
+atlas = ExtResource("1_8pawo")
+region = Rect2(96, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_osdbi"]
+atlas = ExtResource("1_8pawo")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_23oep"]
+atlas = ExtResource("1_8pawo")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cugcg"]
+atlas = ExtResource("1_8pawo")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hmcsr"]
+atlas = ExtResource("1_8pawo")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1ouyk"]
+atlas = ExtResource("1_8pawo")
+region = Rect2(96, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u1532"]
+atlas = ExtResource("1_8pawo")
+region = Rect2(144, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8nvhs"]
+atlas = ExtResource("1_8pawo")
+region = Rect2(192, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qnwyt"]
+atlas = ExtResource("1_8pawo")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_3kyph"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ayji6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_44sq4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nrpii")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_osdbi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_23oep")
+}],
+"loop": 0,
+"name": &"chest_close",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cugcg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hmcsr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1ouyk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u1532")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8nvhs")
+}],
+"loop": 0,
+"name": &"chest_open",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qnwyt")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_6e6rn"]
+radius = 27.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_umtkn"]
+
+[node name="Chest" type="Node2D" unique_id=40019775]
+script = ExtResource("1_umtkn")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=167262927]
+sprite_frames = SubResource("SpriteFrames_3kyph")
+autoplay = "default"
+
+[node name="InteractableComponent" parent="." unique_id=1106237197 instance=ExtResource("2_rqprm")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractableComponent" unique_id=1127830118]
+shape = SubResource("CircleShape2D_6e6rn")
+
+[node name="InteractableLabelComponent" parent="." unique_id=2111510929 instance=ExtResource("3_umtkn")]
+offset_left = -25.0
+offset_top = -30.0
+offset_right = -7.0
+offset_bottom = -12.0
+
+[node name="Marker2D" type="Marker2D" parent="." unique_id=1518876482]
+position = Vector2(22, 28)
+
+[node name="FeedComponent" parent="." unique_id=159331071 instance=ExtResource("4_rqprm")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FeedComponent" unique_id=1062587464]
+shape = SubResource("CircleShape2D_umtkn")
+debug_color = Color(0.70196074, 0.021808954, 0.12700623, 0.41960785)

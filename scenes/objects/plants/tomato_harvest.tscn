@@ -4,17 +4,17 @@
 [ext_resource type="PackedScene" uid="uid://32dq5fcsfehg" path="res://scenes/components/collectable_component.tscn" id="2_puqw6"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_56y6m"]
-radius = 7.071068
+radius = 7.07107
 
-[node name="TomatoHarvest" type="Sprite2D" unique_id=578787940]
+[node name="TomatoHarvest" type="Sprite2D" unique_id=1485528828]
 y_sort_enabled = true
 texture = ExtResource("1_ru7wh")
 hframes = 6
 vframes = 2
 frame = 11
 
-[node name="CollectableComponent" parent="." unique_id=1717500311 instance=ExtResource("2_puqw6")]
+[node name="CollectableComponent" parent="." unique_id=842705241 instance=ExtResource("2_puqw6")]
 collectable_name = "tomato"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="CollectableComponent" unique_id=1456281638]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CollectableComponent" unique_id=868016125]
 shape = SubResource("CircleShape2D_56y6m")

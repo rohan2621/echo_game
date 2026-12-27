@@ -6,15 +6,15 @@
 [sub_resource type="CircleShape2D" id="CircleShape2D_7lcqg"]
 radius = 8.0
 
-[node name="CornHarvest" type="Sprite2D" unique_id=1563352830]
+[node name="CornHarvest" type="Sprite2D" unique_id=889363313]
 y_sort_enabled = true
 texture = ExtResource("1_1k1sn")
 hframes = 6
 vframes = 2
 frame = 5
 
-[node name="CollectableComponent" parent="." unique_id=1717500311 instance=ExtResource("2_7itdg")]
+[node name="CollectableComponent" parent="." unique_id=806211577 instance=ExtResource("2_7itdg")]
 collectable_name = "corn"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="CollectableComponent" unique_id=798729472]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CollectableComponent" unique_id=953368177]
 shape = SubResource("CircleShape2D_7lcqg")

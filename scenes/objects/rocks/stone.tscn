@@ -10,13 +10,13 @@ region = Rect2(114, 18, 10, 8)
 [sub_resource type="CircleShape2D" id="CircleShape2D_8wvwk"]
 radius = 4.0
 
-[node name="Stone" type="Sprite2D" unique_id=1722126800]
+[node name="Stone" type="Sprite2D" unique_id=1305384099]
 y_sort_enabled = true
 texture = SubResource("AtlasTexture_ugp1l")
 
-[node name="CollectableComponent" parent="." unique_id=1717500311 instance=ExtResource("2_k7uky")]
+[node name="CollectableComponent" parent="." unique_id=1975845073 instance=ExtResource("2_k7uky")]
 collectable_name = "stone"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="CollectableComponent" unique_id=1495583844]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CollectableComponent" unique_id=1460738975]
 shape = SubResource("CircleShape2D_8wvwk")
-debug_color = Color(0, 0.70196074, 0.017558793, 0.41960785)
+debug_color = Color(0, 0.701961, 0.0175588, 0.419608)
