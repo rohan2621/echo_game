@@ -12,14 +12,14 @@ var current_day:int
 func _ready() -> void:
 	DayAndNightCycleManager.time_tick_day.connect(on_time_tick_day)
 	
-func on_time_tick_day(day:int)->void:
+func on_time_tick_day(day: int) -> void:
+	current_day = day
+
 	if is_watered:
-		if starting_day==0:
-			starting_day=day
-			
-		growth_states(starting_day,day)
-		harvest_state(starting_day,day)
-		
+		if starting_day == 0:
+			starting_day = day
+		growth_states(starting_day, day)
+		harvest_state(starting_day, day)
 func growth_states(starting_day:int,current_day:int)->void:
 	if current_growth_state==DataTypes.GrowthStates.Maturity:
 		return

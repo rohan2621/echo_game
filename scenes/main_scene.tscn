@@ -4,19 +4,31 @@
 [ext_resource type="PackedScene" uid="uid://b0vpbh2oma1ak" path="res://scenes/ui/game_screen.tscn" id="2_7ykc4"]
 [ext_resource type="PackedScene" uid="uid://xf26gpbeqks6" path="res://scenes/levels/level_1.tscn" id="2_pu3yx"]
 [ext_resource type="PackedScene" uid="uid://njkwla77m1wf" path="res://scenes/characters/player/player.tscn" id="3_pu3yx"]
+[ext_resource type="PackedScene" uid="uid://dy6b4iwtnc183" path="res://scenes/ui/game_menu_screen.tscn" id="5_gubc5"]
+[ext_resource type="AudioStream" uid="uid://dfm3xu5en7n6q" path="res://assets/audio/cozy_farming_game_loop.wav" id="6_rt2n2"]
 
 [node name="MainScene" type="Node" unique_id=1465671852]
 
 [node name="DayNightCycleComponet" parent="." unique_id=2817745 instance=ExtResource("1_pw63i")]
-visible = false
 
-[node name="LevelRoot" type="Node2D" parent="." unique_id=1619440556]
+[node name="GameRoot" type="Node2D" parent="." unique_id=1657791964]
+y_sort_enabled = true
 
-[node name="Level1" parent="LevelRoot" unique_id=288793571 instance=ExtResource("2_pu3yx")]
+[node name="LevelRoot" type="Node2D" parent="GameRoot" unique_id=1619440556]
+y_sort_enabled = true
 
-[node name="Player" parent="." unique_id=131526794 instance=ExtResource("3_pu3yx")]
-position = Vector2(217, 166)
+[node name="Player" parent="GameRoot/LevelRoot" unique_id=131526794 instance=ExtResource("3_pu3yx")]
+position = Vector2(549, 207)
 
-[node name="Camera2D" type="Camera2D" parent="Player" unique_id=340413693]
+[node name="Camera2D" type="Camera2D" parent="GameRoot/LevelRoot/Player" unique_id=340413693]
+
+[node name="Level1" parent="GameRoot/LevelRoot" unique_id=288793571 instance=ExtResource("2_pu3yx")]
 
 [node name="GameScreen" parent="." unique_id=1223819946 instance=ExtResource("2_7ykc4")]
+
+[node name="GameScreenMenu" parent="." unique_id=43101639 instance=ExtResource("5_gubc5")]
+
+[node name="BackgroundMusic" type="AudioStreamPlayer2D" parent="." unique_id=1329596362]
+stream = ExtResource("6_rt2n2")
+volume_db = -12.0
+autoplay = true

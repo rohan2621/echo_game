@@ -22,12 +22,14 @@ InventoryManager="*uid://ckg53a3n7r0y"
 DayAndNightCycleManager="*uid://2t224url66w4"
 SaveGameManager="*uid://oi7u85ufxixv"
 DialogueManager="*res://addons/dialogue_manager/dialogue_manager.gd"
+GameManager="*uid://oaxljcqx35qc"
+SceneManager="*uid://b3o3g7r5wvdm2"
 
 [display]
 
 window/size/viewport_width=640
 window/size/viewport_height=360
-window/size/mode=2
+window/size/mode=4
 window/size/window_width_override=1280
 window/size/window_height_override=720
 window/stretch/mode="canvas_items"
@@ -39,7 +41,7 @@ version_control/plugin_name="waka"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/dialogue_manager/plugin.cfg", "res://addons/godot_super-wakatime/plugin.cfg", "res://addons/wakatime/plugin.cfg")
+enabled=PackedStringArray("res://addons/godot_super-wakatime/plugin.cfg", "res://addons/wakatime/plugin.cfg")
 
 [file_customization]
 
@@ -56,6 +58,8 @@ folder_colors={
 
 navigation_polygon_source_geometry_group=""
 player=""
+save_level_data_component=""
+save_data_component=""
 
 [gui]
 
@@ -339,6 +343,27 @@ unlock_inventory={
 "physical_keycode": 71,
 "key_label": 0,
 "unicode": 103,
+"location": 0,
+"echo": false,
+"script": null
+)]
+}
+game_menu={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,
+"resource_local_to_scene": false,
+"resource_name": "",
+"device": -1,
+"window_id": 0,
+"alt_pressed": false,
+"shift_pressed": false,
+"ctrl_pressed": false,
+"meta_pressed": false,
+"pressed": false,
+"keycode": 0,
+"physical_keycode": 4194305,
+"key_label": 0,
+"unicode": 0,
 "location": 0,
 "echo": false,
 "script": null

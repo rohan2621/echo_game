@@ -72,6 +72,6 @@ func next_dialogue() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if visible and event.is_action_pressed("ui_accept") and not event.is_echo():
+	if visible and (event.is_action_pressed("ui_accept") or event.is_action_pressed("hit")) and not event.is_echo():
 		next_dialogue()
 		get_viewport().set_input_as_handled()

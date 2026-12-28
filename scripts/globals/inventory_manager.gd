@@ -2,6 +2,7 @@
 extends Node
 
 var inventory: Dictionary = {}
+var chest_inventory: Dictionary = {}
 
 signal inventory_changed()
 

@@ -26,28 +26,71 @@ func save_node_data() -> void:
 			game_data_resource.save_data_nodes.append(save_final_resource)
 
 	print("Total saved resources: ", game_data_resource.save_data_nodes.size())
-func save_game()->void:
+func save_game() -> void:
 	if !DirAccess.dir_exists_absolute(save_game_data_path):
 		DirAccess.make_dir_absolute(save_game_data_path)
-		
-	var level_save_file_name: String=save_file_name % level_scene_name
+
+	var level_save_file_name: String = save_file_name % level_scene_name
+
 	save_node_data()
-	var result:int= ResourceSaver.save(game_data_resource,save_game_data_path+level_save_file_name)
-	print("save result: ",result)
+
+
+	game_data_resource.inventory = InventoryManager.inventory.duplicate(true)
+	game_data_resource.chest_inventory = InventoryManager.chest_inventory.duplicate(true)
+
+
+	game_data_resource.selected_tool = ToolManager.selected_tool
+
+	game_data_resource.game_time = DayAndNightCycleManager.time
+	game_data_resource.game_speed = DayAndNightCycleManager.game_speed
+	game_data_resource.current_day = DayAndNightCycleManager.current_day
+	game_data_resource.current_minute = DayAndNightCycleManager.current_minute
+
 	
-func load_game()->void:
-	var level_save_file_name: String=save_file_name % level_scene_name
-	var save_game_path: String =save_game_data_path +level_save_file_name
+	var result: int = ResourceSaver.save(
+		game_data_resource,
+		save_game_data_path + level_save_file_name
+	)
+
+	print("Save result: ", result)
+	print("Save location: ", save_game_data_path + level_save_file_name)
+func load_game() -> void:
+	var level_save_file_name: String = save_file_name % level_scene_name
+	var save_game_path: String = save_game_data_path + level_save_file_name
+
 	if !FileAccess.file_exists(save_game_path):
+		print("Save file does not exist!")
 		return
-	game_data_resource=ResourceLoader.load(save_game_path)
-	
-	if game_data_resource==null:
+
+	game_data_resource = ResourceLoader.load(save_game_path)
+
+	if game_data_resource == null:
+		print("Failed to load save file!")
 		return
-	var root_node:Window=get_tree().root
-	
+
+	InventoryManager.inventory = game_data_resource.inventory.duplicate(true)
+	InventoryManager.chest_inventory = game_data_resource.chest_inventory.duplicate(true)
+	InventoryManager.inventory_changed.emit()
+	ToolManager.select_tool(game_data_resource.selected_tool as DataTypes.Tools)
+
+	DayAndNightCycleManager.time = game_data_resource.game_time
+	DayAndNightCycleManager.game_speed = game_data_resource.game_speed
+	DayAndNightCycleManager.current_day = game_data_resource.current_day
+	DayAndNightCycleManager.current_minute = game_data_resource.current_minute
+
+
+	var root_node: Window = get_tree().root
+
+	print("TOTAL RESOURCES TO LOAD: ", game_data_resource.save_data_nodes.size())
+
 	for resource in game_data_resource.save_data_nodes:
-		if resource is Resource:
-			if resource is NodeDataResource:
-				resource._load_data(root_node)
-	
+		print("LOADING RESOURCE: ", resource)
+
+		if resource is NodeDataResource:
+			print("RESOURCE TYPE: NodeDataResource")
+			print("SAVED NODE PATH: ", resource.node_path)
+			print("IS CROP: ", resource.is_crop)
+
+			resource._load_data(root_node)
+		else:
+			print("INVALID RESOURCE TYPE!")
