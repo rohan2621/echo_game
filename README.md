@@ -1,5 +1,9 @@
 Echo -Your Past Is Your Partner
-Its a farming game when you can enjoy the nature and can plant crops like corn tomato .You can roam around the places see animals and can enjoy nature
+
+To enjoy the game head to :https://rohan2621.itch.io/echotheog
+
+Its a farming game when you can enjoy the nature and can plant crops like corn tomato 
+.You can roam around the places see animals and can enjoy nature
 
 To play this game,there are three buttons they are:
 Start 
@@ -20,7 +24,8 @@ you should water them
 
 you can increse you speed by preesing button on top right corner 
 
-This game is made by using different techniques involving state engine,animated sprite ,tilemap leyer, audio playback
+This game is made by using different techniques involving:
+state engine,animated sprite ,tilemap leyer, audio playback
 
 The software primarily used was Godot
 
